@@ -10,11 +10,20 @@ import {
 } from './data/replicaTranslations';
 import { CustomLanguageMenu } from './components/CustomLanguageMenu';
 import { Season1View } from './components/Season1View';
+import {
+  getCanonicalUrl,
+  getSeoEntry,
+  SUPPORTED_LANGUAGES,
+} from './data/seo';
+import type { Season } from './data/seo';
 
 export const App: React.FC = () => {
-  const [currentSeason, setCurrentSeason] = useState<'season-1' | 'season-2'>(() => {
-    if (typeof window !== 'undefined' && window.location.hash.includes('season-1')) {
-      return 'season-1';
+  const [currentSeason, setCurrentSeason] = useState<Season>(() => {
+    if (typeof window !== 'undefined') {
+      const seasonParam = new URLSearchParams(window.location.search).get('season');
+      if (seasonParam === '1' || window.location.hash.includes('season-1')) {
+        return 'season-1';
+      }
     }
     return 'season-2';
   });
@@ -50,64 +59,66 @@ export const App: React.FC = () => {
   const t = REPLICA_I18N[currentLang];
   const currentQ: Question = QUESTIONS_DATA[currentIndex];
 
-  // Dynamic multilingual SEO metadata synchronization
+  // Keep every language/season combination self-canonical and descriptive.
   useEffect(() => {
-    const seoMeta: Record<Language, { title: string; desc: string }> = {
-      'zh-CN': {
-        title: '思想验证区域｜The Community 第一、二季多语言价值观测试',
-        desc: '《思想验证区域：The Community》（사상검증구역: 더 커뮤니티）第一、二季多语言测试复刻平台。包含第一季 87 题政治思想坐标、第二季 37 题“看不见的手”价值观测试、算法计算、思想图腾及深度维度解析。',
-      },
-      'zh-TW': {
-        title: '思想驗證區域｜The Community 第一、二季多語言價值觀測試',
-        desc: '《思想驗證區域：The Community》（사상검증구역: 더 커뮤니티）第一、二季多語言測試復刻平台。包含第一季 87 題政治思想座標、第二季 37 題「看不見的手」價值觀測試及思想圖騰解析。',
-      },
-      ko: {
-        title: '사상검증구역: 더 커뮤니티 시즌 1·2 공식 가치관 테스트',
-        desc: '웨이브 오리지널 [사상검증구역: 더 커뮤니티] 시즌 1(87문항 정치사회 좌표) 및 시즌 2(37문항 보이지 않는 손) 가치관 테스트와 3차원 심볼 타워 결과 분석.',
-      },
-      en: {
-        title: 'The Community: Season 1 & 2 Multilingual Ideological Test',
-        desc: '1:1 replica of the official ideological tests from Korean series "The Community" (사상검증구역: 더 커뮤니티). Features Season 1 (87 questions) & Season 2 "The Invisible Hand" (37 questions).',
-      },
-      ja: {
-        title: '思想検証区域：The Community シーズン1・2 多言語価値観テスト',
-        desc: '韓国Wavve話題作「思想検証区域：The Community」シーズン1（87問政治座標）＆シーズン2（37問見えざる手）思想実験テスト・公式トーテム解析。',
-      },
-      es: {
-        title: 'The Community: Test Ideológico Multilingüe Temporada 1 y 2',
-        desc: 'Réplica 1:1 de los cuestionarios oficiales de la serie surcoreana "The Community" (사상검증구역: 더 커뮤니티). Temporada 1 (87 preguntas) y Temporada 2 (37 preguntas).',
-      },
-      fr: {
-        title: "The Community : Test Idéologique Multilingue Saisons 1 et 2",
-        desc: "Réplique 1:1 des tests idéologiques officiels de l'émission sud-coréenne \"The Community\" (사상검증구역: 더 커뮤니티). Saison 1 (87 questions) et Saison 2 (37 questions).",
-      },
-    };
-
-    const info = seoMeta[currentLang] || seoMeta['zh-CN'];
+    const info = getSeoEntry(currentLang, currentSeason);
+    const canonicalUrl = getCanonicalUrl(currentLang, currentSeason);
     document.title = info.title;
     document.documentElement.lang = currentLang;
 
     const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) descEl.setAttribute('content', info.desc);
+    if (descEl) descEl.setAttribute('content', info.description);
+
+    const keywordsEl = document.querySelector('meta[name="keywords"]');
+    if (keywordsEl) keywordsEl.setAttribute('content', info.keywords.join(', '));
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
 
     const ogTitleEl = document.querySelector('meta[property="og:title"]');
     if (ogTitleEl) ogTitleEl.setAttribute('content', info.title);
 
     const ogDescEl = document.querySelector('meta[property="og:description"]');
-    if (ogDescEl) ogDescEl.setAttribute('content', info.desc);
-  }, [currentLang]);
+    if (ogDescEl) ogDescEl.setAttribute('content', info.description);
+
+    const ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalUrl);
+
+    const ogLocaleEl = document.querySelector('meta[property="og:locale"]');
+    if (ogLocaleEl) ogLocaleEl.setAttribute('content', info.locale);
+
+    const twitterTitleEl = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitleEl) twitterTitleEl.setAttribute('content', info.title);
+
+    const twitterDescEl = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescEl) twitterDescEl.setAttribute('content', info.description);
+
+    document.querySelectorAll<HTMLLinkElement>('link[rel="alternate"][hreflang]').forEach((link) => {
+      const hreflang = link.hreflang;
+      if (hreflang === 'x-default') {
+        link.href = getCanonicalUrl('zh-CN', currentSeason);
+      } else if (SUPPORTED_LANGUAGES.includes(hreflang as Language)) {
+        link.href = getCanonicalUrl(hreflang as Language, currentSeason);
+      }
+    });
+  }, [currentLang, currentSeason]);
 
   // Listen to hash change for back/forward navigation
   useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash.includes('season-1')) {
+    const syncSeasonFromUrl = () => {
+      const seasonParam = new URLSearchParams(window.location.search).get('season');
+      if (seasonParam === '1' || window.location.hash.includes('season-1')) {
         setCurrentSeason('season-1');
-      } else if (window.location.hash.includes('season-2')) {
+      } else if (seasonParam === '2' || window.location.hash.includes('season-2')) {
         setCurrentSeason('season-2');
       }
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncSeasonFromUrl);
+    window.addEventListener('popstate', syncSeasonFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncSeasonFromUrl);
+      window.removeEventListener('popstate', syncSeasonFromUrl);
+    };
   }, []);
 
   const handleLanguageChange = (lang: Language) => {
@@ -122,9 +133,16 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleSwitchSeason = (season: 'season-1' | 'season-2') => {
+  const handleSwitchSeason = (season: Season) => {
     setCurrentSeason(season);
-    window.location.hash = `#${season}`;
+    const url = new URL(window.location.href);
+    if (season === 'season-1') {
+      url.searchParams.set('season', '1');
+    } else {
+      url.searchParams.delete('season');
+    }
+    url.hash = season;
+    window.history.pushState({}, '', url.toString());
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 

@@ -1,12 +1,23 @@
-# The Community 多语言价值观测试
+# 思想验证区域第二季测试 / The Community 2 多语言价值观测试
 
-> 《思想验证区域：The Community》第一、二季价值观测试的非商业、非官方多语言复刻项目。
+> 《思想验证区域：The Community》第一、二季节目价值观测试的非商业、非官方多语言复刻项目；不是视频、字幕或节目下载网站。
 
 本网站提供两个可在浏览器中直接完成的互动测试，并支持简体中文、繁体中文、韩语、英语、日语、西班牙语和法语。测试结果只用于自我探索、学习和文化交流，不是心理或政治诊断。
 
+## 节目名称与常用搜索词
+
+- 第二季韩文：`더 커뮤니티2: 보이지 않는 손`；常见搜索：`더 커뮤니티2`、`더 커뮤니티 시즌 2`、`더 커뮤니티 2 테스트`
+- 第二季英文：`The Community 2: Invisible Hand`；常见搜索：`The Community Season 2`、`The Community Korean show test`
+- 第二季简体中文：`思想验证区域第二季`、`思想验证区域第二季测试`
+- 第二季繁体中文：`思想驗證區域 The Community S2`、`思想驗證區域測試`
+- 日文：`思想検証区域：ザ・コミュニティ`
+- 第一季韩文：`사상검증구역: 더 커뮤니티`
+- 第一季英文：`The Thought Verification Zone: The Community`
+
 ## 主要内容
 
-- [网站首页与在线测试](https://thecommnutiy.online/): 第一季与第二季测试入口、题目、计分结果和维度解释。
+- [第二季测试](https://thecommnutiy.online/): The Community 2: Invisible Hand 37题测试、计分结果和思想图腾。
+- [第一季测试](https://thecommnutiy.online/?season=1): The Community / 사상검증구역 87题政治思想坐标测试。
 - [完整站点说明](https://thecommnutiy.online/llms-full.txt): 两季题量、衡量维度、语言、方法和引用须知。
 - [XML Sitemap](https://thecommnutiy.online/sitemap.xml): 搜索引擎可索引的规范 URL。
 
@@ -16,3 +27,4 @@
 - 规范网址：https://thecommnutiy.online/
 - 属性：非官方、非商业复刻项目
 - 与 Wavve 或节目制作方不存在隶属或授权关系
+- 不提供节目视频、字幕、在线播放或下载；观看渠道以 Wavve、KOCOWA 等授权平台的当地可用信息为准
