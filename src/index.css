@@ -237,3 +237,40 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+/* Semantic Gate H1 (page title) and visual prompt H2 (name input heading) */
+.gate .gate__heading {
+  margin: 0 0 18px;
+  font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(16px, 1.8vw, 22px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--paper);
+}
+
+.gate .gate__prompt {
+  margin: 0 0 clamp(54px, 8vw, 92px);
+  font: 400 clamp(58px, 7.5vw, 104px)/1.05 "Cafe24ProSlim";
+  letter-spacing: -0.055em;
+}
+
+.site-header nav a {
+  white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+  .gate .gate__heading {
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  .gate .gate__prompt {
+    font-size: 48px;
+  }
+
+  .site-header nav a {
+    padding: 0 10px;
+    letter-spacing: 0.04em;
+  }
+}

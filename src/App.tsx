@@ -57,6 +57,7 @@ export const App: React.FC = () => {
   const resultCardRef = useRef<HTMLElement>(null);
 
   const t = REPLICA_I18N[currentLang];
+  const seoInfo = getSeoEntry(currentLang, currentSeason);
   const currentQ: Question = QUESTIONS_DATA[currentIndex];
 
   // Keep every language/season combination self-canonical and descriptive.
@@ -374,7 +375,7 @@ export const App: React.FC = () => {
                 handleSwitchSeason('season-1');
               }}
             >
-              시즌 1
+              {t.season1Nav}
             </a>
             <a
               href="#season-2"
@@ -384,7 +385,7 @@ export const App: React.FC = () => {
                 handleSwitchSeason('season-2');
               }}
             >
-              시즌 2
+              {t.season2Nav}
             </a>
             <CustomLanguageMenu currentLang={currentLang} onLanguageChange={handleLanguageChange} />
           </nav>
@@ -395,9 +396,11 @@ export const App: React.FC = () => {
             <img
               className="season-lockup season-lockup--two"
               src="/brand/season-2-lockup.svg"
-              alt="더 커뮤니티2 보이지 않는 손"
+              alt=""
+              aria-hidden="true"
             />
-            <h1>{t.gateTitle}</h1>
+            <h1 className="gate__heading">{seoInfo.h1}</h1>
+            <h2 className="gate__prompt">{t.gateTitle}</h2>
             <label className="visually-hidden" htmlFor="season-2-name">
               {t.nameLabel}
             </label>
@@ -590,7 +593,7 @@ export const App: React.FC = () => {
                 handleSwitchSeason('season-1');
               }}
             >
-              시즌 1
+              {t.season1Nav}
             </a>
             <a
               href="#season-2"
@@ -600,7 +603,7 @@ export const App: React.FC = () => {
                 setStep('gate');
               }}
             >
-              시즌 2
+              {t.season2Nav}
             </a>
             <CustomLanguageMenu currentLang={currentLang} onLanguageChange={handleLanguageChange} />
           </nav>
