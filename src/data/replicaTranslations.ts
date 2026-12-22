@@ -11,6 +11,8 @@ export interface DimensionGuideItem {
 }
 
 export const REPLICA_I18N: Record<Language, {
+  season1Nav: string;
+  season2Nav: string;
   gateTitle: string;
   nameLabel: string;
   namePlaceholder: string;
@@ -40,6 +42,8 @@ export const REPLICA_I18N: Record<Language, {
   oppositeMap: Record<string, string>;
 }> = {
   "zh-CN": {
+    "season1Nav": "第一季",
+    "season2Nav": "第二季",
     "gateTitle": "请输入您的姓名。",
     "nameLabel": "在结果中显示的姓名",
     "namePlaceholder": "姓名（选填）",
@@ -88,6 +92,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "zh-TW": {
+    "season1Nav": "第一季",
+    "season2Nav": "第二季",
     "gateTitle": "請輸入您的姓名。",
     "nameLabel": "在結果中顯示的姓名",
     "namePlaceholder": "姓名（選填）",
@@ -136,6 +142,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "ko": {
+    "season1Nav": "시즌 1",
+    "season2Nav": "시즌 2",
     "gateTitle": "이름을 입력하세요.",
     "nameLabel": "결과에 표시할 이름",
     "namePlaceholder": "이름 (선택)",
@@ -184,6 +192,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "en": {
+    "season1Nav": "Season 1",
+    "season2Nav": "Season 2",
     "gateTitle": "Enter your name.",
     "nameLabel": "Name to display on result",
     "namePlaceholder": "Name (optional)",
@@ -232,6 +242,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "ja": {
+    "season1Nav": "シーズン 1",
+    "season2Nav": "シーズン 2",
     "gateTitle": "お名前を入力してください。",
     "nameLabel": "結果に表示する名前",
     "namePlaceholder": "お名前（任意）",
@@ -280,6 +292,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "es": {
+    "season1Nav": "Temporada 1",
+    "season2Nav": "Temporada 2",
     "gateTitle": "Introduce tu nombre.",
     "nameLabel": "Nombre a mostrar en el resultado",
     "namePlaceholder": "Nombre (opcional)",
@@ -328,6 +342,8 @@ export const REPLICA_I18N: Record<Language, {
     ]
   },
   "fr": {
+    "season1Nav": "Saison 1",
+    "season2Nav": "Saison 2",
     "gateTitle": "Entrez votre nom.",
     "nameLabel": "Nom à afficher sur le résultat",
     "namePlaceholder": "Nom (facultatif)",

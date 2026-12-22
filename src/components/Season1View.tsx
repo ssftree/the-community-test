@@ -18,6 +18,7 @@ import {
   qp,
 } from '../utils/season1Calculator';
 import { CustomLanguageMenu } from './CustomLanguageMenu';
+import { getSeoEntry } from '../data/seo';
 
 interface Season1ViewProps {
   currentLang: Language;
@@ -48,8 +49,9 @@ export const Season1View: React.FC<Season1ViewProps> = ({
   const resultCardRef = useRef<HTMLElement>(null);
 
   const t = REPLICA_I18N[currentLang];
+  const seoInfo = getSeoEntry(currentLang, 'season-1');
   const s1Notices = SEASON_1_NOTICES[currentLang] || SEASON_1_NOTICES['ko'];
-  const maskId = useId().replaceAll(':', '');
+  const maskId = useId().replace(/:/g, '');
 
   const currentQ = SEASON_1_QUESTIONS[currentIndex];
 
@@ -191,8 +193,8 @@ export const Season1View: React.FC<Season1ViewProps> = ({
           </a>
           <nav>
             <a href="#broadcast">ON AIR</a>
-            <a href="#season-1" className="is-active" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-1'); }}>시즌 1</a>
-            <a href="#season-2" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-2'); }}>시즌 2</a>
+            <a href="#season-1" className="is-active" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-1'); }}>{t.season1Nav}</a>
+            <a href="#season-2" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-2'); }}>{t.season2Nav}</a>
             <CustomLanguageMenu currentLang={currentLang} onLanguageChange={onLanguageChange} />
           </nav>
         </header>
@@ -202,9 +204,11 @@ export const Season1View: React.FC<Season1ViewProps> = ({
             <img
               className="season-lockup season-lockup--one"
               src="/brand/season-1-lockup.svg"
-              alt="사상검증구역 더 커뮤니티"
+              alt=""
+              aria-hidden="true"
             />
-            <h1>{t.gateTitle}</h1>
+            <h1 className="gate__heading">{seoInfo.h1}</h1>
+            <h2 className="gate__prompt">{t.gateTitle}</h2>
             <label className="visually-hidden" htmlFor="season-1-name">{t.nameLabel}</label>
             <input
               id="season-1-name"
@@ -391,8 +395,8 @@ export const Season1View: React.FC<Season1ViewProps> = ({
             <img className="brand__wordmark" src="/brand/community-wordmark.svg" alt="" />
           </a>
           <nav>
-            <a href="#season-1" className="is-active" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-1'); }}>시즌 1</a>
-            <a href="#season-2" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-2'); }}>시즌 2</a>
+            <a href="#season-1" className="is-active" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-1'); }}>{t.season1Nav}</a>
+            <a href="#season-2" onClick={(e) => { e.preventDefault(); onSwitchSeason('season-2'); }}>{t.season2Nav}</a>
             <CustomLanguageMenu currentLang={currentLang} onLanguageChange={onLanguageChange} />
           </nav>
         </header>
